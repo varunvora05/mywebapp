@@ -8,14 +8,13 @@ pipeline {
     }
 
     stages {
-        stage('Checkout') {
-            steps {
-                // Clone the private repo using Jenkins credentials
-                git branch: 'main',
-                    credentialsId: env.GIT_CRED,   // must match the ID you added in Jenkins
-                    url: 'https://github.com/varunvora05/mywebapp.git'
-            }
-        }
+       stage('Checkout') {
+    steps {
+        git branch: 'main',
+            credentialsId: 'github-ssh',        // your Jenkins SSH credential ID
+            url: 'git@github.com:varunvora05/mywebapp.git'  // SSH URL
+    }
+}
 
         stage('Build Maven') {
             steps {
