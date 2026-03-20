@@ -4,17 +4,16 @@ pipeline {
     environment {
         IMAGE_NAME = 'varunvora05/mywebapp'
         DOCKER_CREDS = credentials('dockerhub') // Docker Hub credentials in Jenkins
-        GIT_CRED = 'github'                     // GitHub credentials ID in Jenkins
     }
 
     stages {
-       stage('Checkout') {
-    steps {
-        git branch: 'main',
-            credentialsId: 'github-ssh',        // your Jenkins SSH credential ID
-            url: 'git@github.com:varunvora05/mywebapp.git'  // SSH URL
-    }
-}
+        stage('Checkout') {
+            steps {
+                // Use HTTPS URL for public repo (no credentials needed)
+                git branch: 'main',
+                    url: 'https://github.com/varunvora05/mywebapp.git'
+            }
+        }
 
         stage('Build Maven') {
             steps {
