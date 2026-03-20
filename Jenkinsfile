@@ -3,16 +3,15 @@ pipeline {
 
     environment {
         IMAGE_NAME = 'varunvora05/mywebapp'
-        DOCKER_CREDS = credentials('dockerhub') // Docker Hub credentials
-        GIT_CRED = 'github' // GitHub credentials ID
+        DOCKER_CREDS = credentials('dockerhub') // Docker Hub credentials ID
+        GIT_CRED = 'github' // GitHub credentials ID (PAT)
     }
 
     stages {
         stage('Checkout') {
             steps {
-                // Use credentials for GitHub clone
                 git branch: 'main',
-                    credentialsId: 'github',
+                    credentialsId: env.GIT_CRED, // use environment variable
                     url: 'https://github.com/varunvora05/mywebapp.git'
             }
         }
