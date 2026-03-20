@@ -9,7 +9,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git 'https://github.com/varunvora05/'
+                git 'https://github.com/varunvora05/mywebapp.git'
             }
         }
 
